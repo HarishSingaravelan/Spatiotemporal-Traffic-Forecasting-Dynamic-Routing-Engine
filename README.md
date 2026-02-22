@@ -30,8 +30,8 @@ This pipeline is split into two independent modules communicating via a serializ
 
 **1. Clone the repository**
 ```bash
-git clone https://github.com/YourUsername/TrafficPrediction.git
-cd TrafficPrediction
+git clone https://github.com/HarishSingaravelan/Spatiotemporal-Traffic-Forecasting-Dynamic-Routing-Engine.git
+cd Spatiotemporal-Traffic-Forecasting-Dynamic-Routing-Engine
 ```
 
 **2. Install Core Dependencies**
@@ -52,13 +52,24 @@ pip install torch-geometric-temporal
 
 ## 🗄️ Dataset Preparation
 
-This project uses the PeMS-BAY benchmark dataset. You must download the raw data files manually:
+This project uses the PeMS-BAY benchmark dataset. You must download the raw data files manually and place them in the correct directory.
 
-1. Create a `data/` directory in the root folder.
-2. Download the following two files from Zenodo (Record 4263971):
-   * `pems-bay.h5` (Historical time-series speed data)
-   * `adj_mx_bay.pkl` (Graph adjacency matrix / edge weights)
-3. Place both files directly into the `data/` directory.
+1. Create a folder named `data` in the root of your project directory.
+
+2. Download the following two files directly from Zenodo:
+   * `pems-bay.h5` (135.9 MB) - Historical time-series speed data
+   * `adj_mx_bay.pkl` (1.7 MB) - Graph adjacency matrix / edge weights
+
+3. Move both downloaded files into the `data/` folder so your structure looks like this:
+
+```
+TrafficPrediction/
+├── data/
+│   ├── adj_mx_bay.pkl
+│   └── pems-bay.h5
+├── dynamic_routing.py
+└── train_forecast.py
+```
 
 ## 🚦 Usage
 
@@ -80,4 +91,6 @@ python dynamic_routing.py
 
 ## 📊 Output
 
-The console will output the total number of intersections traversed, and a Matplotlib window will launch displaying the AI-optimized route plotted cleanly over the Palo Alto road network.
+The console outputs the total number of intersections traversed, and visualizes the AI-optimized route plotted cleanly over the Palo Alto road network.
+
+![Route Visualization](output_map.png)
